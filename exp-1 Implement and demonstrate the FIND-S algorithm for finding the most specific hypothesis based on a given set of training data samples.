@@ -1,0 +1,21 @@
+# FIND-S Algorithm Implementation
+
+def find_s(examples):
+    hypothesis = examples[0][:-1]
+    for example in examples:
+        if example[-1] == "Yes":
+            for i in range(len(hypothesis)):
+                if example[i] != hypothesis[i]:
+                    hypothesis[i] = "?"
+    return hypothesis
+
+# Training Data (Outlook, Temperature, Humidity, Wind, Result)
+data = [
+    ["Sunny", "Warm", "Normal", "Strong", "Yes"],
+    ["Sunny", "Warm", "High", "Strong", "Yes"],
+    ["Rainy", "Cold", "High", "Strong", "No"],
+    ["Sunny", "Warm", "High", "Light", "Yes"]
+]
+
+hypothesis = find_s(data)
+print("Final Hypothesis:", hypothesis)
